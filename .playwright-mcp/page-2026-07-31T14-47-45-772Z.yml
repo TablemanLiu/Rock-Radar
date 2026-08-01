@@ -1,0 +1,111 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: 00:00:00
+  - main [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: R
+        - generic [ref=e10]:
+          - generic [ref=e11]: ROCK RADAR
+          - generic [ref=e12]: 游戏评测坐标
+      - generic [ref=e13]: 轩张 · EDITORIAL REVIEW
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: GAME REVIEW · 本期雷达
+        - heading "救世譚～勇者エリカは堕ちても明日を向く～" [level=1] [ref=e17]
+      - generic "评测状态" [ref=e18]:
+        - generic [ref=e19]: 主观评测
+        - generic [ref=e21]: 本期样本
+    - region "核心评测摘要" [ref=e23]:
+      - article [ref=e24]:
+        - generic [ref=e25]:
+          - generic [ref=e26]: Overall Grade
+          - generic [ref=e27]: 综合评级
+        - generic [ref=e28]:
+          - strong [ref=e29]: A
+          - generic [ref=e30]: "本期 #1/9"
+      - article [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]: A-level Dimensions
+          - generic [ref=e36]: A及以上维度
+        - generic [ref=e37]:
+          - strong [ref=e38]: 5/6
+          - generic [ref=e39]: 均值 0.66
+    - region [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]: 当前作品
+          - generic [ref=e47]: 本期样本均值
+        - heading "六维主观雷达图" [level=2] [ref=e49]
+      - generic [ref=e50]:
+        - generic:
+          - img "救世譚～勇者エリカは堕ちても明日を向く～ 主视觉"
+        - img "当前作品六维评分雷达图" [ref=e51]
+        - generic:
+          - generic:
+            - generic: "#3/9"
+            - generic: 剧情
+            - generic:
+              - generic: A
+              - generic: "0.66"
+          - generic:
+            - generic: "#6/9"
+            - generic: 玩法
+            - generic:
+              - generic: B
+              - generic: "0.63"
+          - generic:
+            - generic: "#1/9"
+            - generic: 色气
+            - generic:
+              - generic: S
+              - generic: "0.70"
+          - generic:
+            - generic: "#2/9"
+            - generic: 体量
+            - generic:
+              - generic: A
+              - generic: "0.63"
+          - generic:
+            - generic: "#2/9"
+            - generic: 创新性
+            - generic:
+              - generic: A
+              - generic: "0.63"
+          - generic:
+            - generic: "#1/9"
+            - generic: CG质量
+            - generic:
+              - generic: S
+              - generic: "0.70"
+        - list [ref=e52]:
+          - listitem [ref=e53]: 剧情：当前评级 A，本期样本均值 0.66，本期样本排名第 3，共 9 项。
+          - listitem [ref=e54]: 玩法：当前评级 B，本期样本均值 0.63，本期样本排名第 6，共 9 项。
+          - listitem [ref=e55]: 色气：当前评级 S，本期样本均值 0.70，本期样本排名第 1，共 9 项。
+          - listitem [ref=e56]: 体量：当前评级 A，本期样本均值 0.63，本期样本排名第 2，共 9 项。
+          - listitem [ref=e57]: 创新性：当前评级 A，本期样本均值 0.63，本期样本排名第 2，共 9 项。
+          - listitem [ref=e58]: CG质量：当前评级 S，本期样本均值 0.70，本期样本排名第 1，共 9 项。
+      - generic [ref=e59]: 橙色表示本期样本均值，不代表外部行业基准
+    - region "作品元数据" [ref=e60]:
+      - article [ref=e61]:
+        - generic [ref=e62]: 是否使用大规模AI
+        - generic "否" [ref=e63]
+      - article [ref=e64]:
+        - generic [ref=e65]: 开发商
+        - generic "AVANTGRADE" [ref=e66]
+      - article [ref=e67]:
+        - generic [ref=e68]: 发售时间
+        - generic "7月下旬" [ref=e69]
+      - article [ref=e70]:
+        - generic [ref=e71]: 平台
+        - generic "DLsite" [ref=e72]
+      - article [ref=e73]:
+        - generic [ref=e74]: 游戏类型
+        - generic "RPG" [ref=e75]
+      - article [ref=e76]:
+        - generic [ref=e77]: 语言支持
+        - generic "日" [ref=e78]
+    - generic [ref=e79]:
+      - paragraph [ref=e80]: 注：评分为作者主观判断；均值与排名仅基于本期作品。
+      - paragraph [ref=e81]:
+        - generic [ref=e82]: 7月发售黄油前瞻
+        - generic [ref=e83]: "#1/9"

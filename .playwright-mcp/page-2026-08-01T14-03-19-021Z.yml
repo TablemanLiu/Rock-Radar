@@ -1,0 +1,48 @@
+- generic [active] [ref=e1]:
+  - generic "播放准备页":
+    - generic:
+      - generic:
+        - generic:
+          - generic: B
+          - generic:
+            - generic: BUTTER RADAR
+            - generic: 游戏评测坐标
+        - generic: EDITORIAL REVIEW
+      - generic:
+        - text: ISSUE READY
+        - strong: 本期评测报告
+        - paragraph: 主观坐标 · 作品档案 · 精选图像
+      - generic:
+        - generic: BUTTER RADAR ARCHIVE
+        - generic: PRESS SPACE
+  - generic [ref=e2]: 00:00:00
+  - main [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: B
+        - generic [ref=e10]:
+          - generic [ref=e11]: BUTTER RADAR
+          - generic [ref=e12]: 游戏评测坐标
+      - generic [ref=e13]: EDITORIAL REVIEW
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: GAME REVIEW · 本期雷达
+        - heading [level=1]
+      - generic "评测状态" [ref=e17]:
+        - generic [ref=e18]: 主观评测
+        - generic [ref=e20]: 本期样本
+    - region "核心评测摘要" [ref=e22]
+    - region [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]:
+          - generic [ref=e26]: 当前作品
+          - generic [ref=e28]: 本期样本均值
+        - heading "六维主观雷达图" [level=2] [ref=e30]
+      - generic [ref=e31]:
+        - img "当前作品六维评分雷达图" [ref=e32]
+        - list [ref=e33]
+      - generic [ref=e34]: 橙色表示本期样本均值，不代表外部行业基准
+    - region "作品元数据" [ref=e35]
+    - generic [ref=e36]:
+      - paragraph [ref=e37]: 注：评分为作者主观判断；均值与排名仅基于本期作品。
+      - paragraph

@@ -1,0 +1,33 @@
+- generic [active] [ref=f2e1]:
+  - generic: 按空格开始
+  - generic [ref=f2e2]: 00:00:00
+  - main [ref=f2e5]:
+    - generic [ref=f2e6]:
+      - generic [ref=f2e7]:
+        - generic [ref=f2e8]: R
+        - generic [ref=f2e10]:
+          - generic [ref=f2e11]: ROCK RADAR
+          - generic [ref=f2e12]: 游戏评测坐标
+      - generic [ref=f2e13]: EDITORIAL REVIEW
+    - generic [ref=f2e14]:
+      - generic [ref=f2e15]:
+        - generic [ref=f2e16]: GAME REVIEW · 本期雷达
+        - heading [level=1]
+      - generic "评测状态" [ref=f2e17]:
+        - generic [ref=f2e18]: 主观评测
+        - generic [ref=f2e20]: 本期样本
+    - region "核心评测摘要" [ref=f2e22]
+    - region [ref=f2e23]:
+      - generic [ref=f2e24]:
+        - generic [ref=f2e25]:
+          - generic [ref=f2e26]: 当前作品
+          - generic [ref=f2e28]: 本期样本均值
+        - heading "六维主观雷达图" [level=2] [ref=f2e30]
+      - generic [ref=f2e31]:
+        - img "当前作品六维评分雷达图" [ref=f2e32]
+        - list [ref=f2e33]
+      - generic [ref=f2e34]: 橙色表示本期样本均值，不代表外部行业基准
+    - region "作品元数据" [ref=f2e35]
+    - generic [ref=f2e36]:
+      - paragraph [ref=f2e37]: 注：评分为作者主观判断；均值与排名仅基于本期作品。
+      - paragraph

@@ -1,0 +1,111 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: 00:00:01
+  - main [ref=e38]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: B
+        - generic [ref=e10]:
+          - generic [ref=e11]: BUTTER RADAR
+          - generic [ref=e12]: 游戏评测坐标
+      - generic [ref=e13]: 轩张 · EDITORIAL REVIEW
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: GAME REVIEW · 本期雷达
+        - heading "時姦勇者" [level=1] [ref=e39]
+      - generic "评测状态" [ref=e17]:
+        - generic [ref=e18]: 主观评测
+        - generic [ref=e20]: 本期样本
+    - region "核心评测摘要" [ref=e22]:
+      - article [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e42]: Overall Grade
+          - generic [ref=e43]: 综合评级
+        - generic [ref=e44]:
+          - strong [ref=e45]: A
+          - generic [ref=e46]: "本期 #4/9"
+      - article [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]: A-level Dimensions
+          - generic [ref=e52]: A及以上维度
+        - generic [ref=e53]:
+          - strong [ref=e54]: 4/6
+          - generic [ref=e55]: 均值 0.63
+    - region [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]:
+          - generic [ref=e26]: 当前作品
+          - generic [ref=e28]: 本期样本均值
+        - heading "六维主观雷达图" [level=2] [ref=e30]
+      - generic [ref=e31]:
+        - generic:
+          - img "時姦勇者 主视觉"
+        - img "当前作品六维评分雷达图" [ref=e32]
+        - generic:
+          - generic:
+            - generic: "#2/9"
+            - generic: 剧情
+            - generic:
+              - generic: A
+              - generic: "0.66"
+          - generic:
+            - generic: "#4/9"
+            - generic: 玩法
+            - generic:
+              - generic: B
+              - generic: "0.59"
+          - generic:
+            - generic: "#3/9"
+            - generic: 色气
+            - generic:
+              - generic: A
+              - generic: "0.63"
+          - generic:
+            - generic: "#1/9"
+            - generic: 体量
+            - generic:
+              - generic: S
+              - generic: "0.68"
+          - generic:
+            - generic: "#1/9"
+            - generic: 创新性
+            - generic:
+              - generic: A
+              - generic: "0.63"
+          - generic:
+            - generic: "#4/9"
+            - generic: CG质量
+            - generic:
+              - generic: B
+              - generic: "0.57"
+        - list [ref=e33]:
+          - listitem [ref=e58]: 剧情：当前评级 A，本期样本均值 0.66，本期样本排名第 2，共 9 项。
+          - listitem [ref=e59]: 玩法：当前评级 B，本期样本均值 0.59，本期样本排名第 4，共 9 项。
+          - listitem [ref=e60]: 色气：当前评级 A，本期样本均值 0.63，本期样本排名第 3，共 9 项。
+          - listitem [ref=e61]: 体量：当前评级 S，本期样本均值 0.68，本期样本排名第 1，共 9 项。
+          - listitem [ref=e62]: 创新性：当前评级 A，本期样本均值 0.63，本期样本排名第 1，共 9 项。
+          - listitem [ref=e63]: CG质量：当前评级 B，本期样本均值 0.57，本期样本排名第 4，共 9 项。
+      - generic [ref=e34]: 橙色表示本期样本均值，不代表外部行业基准
+    - region "作品元数据" [ref=e35]:
+      - article [ref=e64]:
+        - generic [ref=e65]: 是否使用大规模AI
+        - generic "否" [ref=e66]
+      - article [ref=e67]:
+        - generic [ref=e68]: 开发商
+        - generic "AVANTGRADE" [ref=e69]
+      - article [ref=e70]:
+        - generic [ref=e71]: 发售时间
+        - generic "8月28日" [ref=e72]
+      - article [ref=e73]:
+        - generic [ref=e74]: 平台
+        - generic "DLsite" [ref=e75]
+      - article [ref=e76]:
+        - generic [ref=e77]: 游戏类型
+        - generic "RPG" [ref=e78]
+      - article [ref=e79]:
+        - generic [ref=e80]: 语言支持
+        - generic "日" [ref=e81]
+    - generic [ref=e36]:
+      - paragraph [ref=e37]: 注：评分为作者主观判断；均值与排名仅基于本期作品。
+      - paragraph [ref=e82]:
+        - generic [ref=e83]: 8月黄油前瞻
+        - generic [ref=e84]: "#4/9"
