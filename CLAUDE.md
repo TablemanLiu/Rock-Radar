@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Rock Radar is a static browser-based presentation project for generating video-ready radar-chart showcases. The repository currently contains two closely related variants:
+Butter Radar is a static browser-based presentation project for generating video-ready radar-chart showcases. The repository currently contains two closely related variants:
 
 - `index.html`: the main game-review experience with four scenes (`radar`, `intro`, `cg`, `ending`) driven by `window.GAME_CONFIG`, `window.GAME_LIST`, and `window.VIDEO_META`.
 - `index - cs.html`: an older/darker music-band variant with the same core radar-animation ideas but a different layout and data model.
@@ -36,7 +36,7 @@ Because there are no automated tests, validation is manual in the browser.
 The main app is implemented as one large HTML file with three layers living together:
 
 1. **Theme/layout CSS** in `<style>`.
-2. **Data/config bootstrap** on `window` (`VIDEO_META`, `GAME_CONFIG`, `GAME_LIST`, `ROCK_RADAR_ASSETS`).
+2. **Data/config bootstrap** on `window` (`VIDEO_META`, `GAME_CONFIG`, `GAME_LIST`, `BUTTER_RADAR_ASSETS`).
 3. **Runtime engine** in inline JavaScript that transforms config + data into timed scene playback.
 
 When making changes, treat `index.html` as the canonical source of truth for both presentation and application logic.
@@ -88,7 +88,7 @@ Changing dimension count or scoring semantics means updating the config/data arr
 
 Images and audio are expected as static files, but the runtime supports an alternate inline-asset path:
 
-- `window.ROCK_RADAR_ASSETS` can provide in-memory assets keyed by filename.
+- `window.BUTTER_RADAR_ASSETS` can provide in-memory assets keyed by filename.
 - `getInlineAsset()` and `tryLoadImageWithFallback()` first check inline assets, then try filesystem paths with extensions from `CONFIG.IMAGE_EXTENSIONS`.
 - Main cover art is loaded from `./pic/<game name>.<ext>`.
 - CG images are loaded from each `cgImages[].basePath` or inferred as `./pic/<game name>-cg-N`.

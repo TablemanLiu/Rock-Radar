@@ -7,22 +7,35 @@
     <style>
 
         :root {
-            --theme-color: #4e7fc4;
-            --bg-color-1: #dbeafb;
-            --bg-color-2: #dbeafb;
-            --page-bg: #dbeafb;
-            --card-bg: #ffffff;
-            --card-border: rgba(128, 150, 183, 0.22);
-            --text-primary: #1f2d3d;
-            --text-secondary: #5f6f84;
-            --radar-grid: rgba(109, 136, 176, 0.38);
-            --radar-grid-strong: rgba(109, 136, 176, 0.62);
+            --theme-color: #356ead;
+            --bg-color-1: #e7eef1;
+            --bg-color-2: #dce6ea;
+            --page-bg: #dce6ea;
+            --card-bg: #fffefc;
+            --card-border: rgba(122, 140, 148, 0.12);
+            --text-primary: #161719;
+            --text-secondary: #706a63;
+            --text-muted: #938b82;
+            --radar-grid: #c9d7df;
+            --radar-grid-strong: #aec0ca;
+            --report-blue: #356ead;
+            --report-blue-soft: #e8f0f7;
+            --report-orange: #d96a35;
+            --report-orange-soft: rgba(217, 106, 53, 0.16);
+            --report-green: #438f70;
+            --report-green-soft: #dcebe5;
+            --report-rule: #cdd8dd;
+            --report-shadow: 0 7px 18px rgba(78, 98, 108, 0.10);
+            --font-sans: "Avenir Next", "SF Pro Text", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+            --font-serif: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+
+        html, body { width: 100%; height: 100%; }
+
         body {
-            font-family: "HarmonyOS Sans SC", "PingFang SC", "Lantinghei SC", "Microsoft YaHei", "HanHei SC", "Helvetica Neue", "Open Sans", Arial, sans-serif;
+            font-family: var(--font-sans);
             overflow: hidden;
             background-color: var(--page-bg);
             color: var(--text-primary);
@@ -32,40 +45,40 @@
         #pageTransitionOverlay {
             position: fixed;
             inset: 0;
-            background:
-                radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 55%),
-                linear-gradient(135deg, color-mix(in srgb, var(--page-bg) 82%, white 18%) 0%, color-mix(in srgb, var(--theme-color) 18%, var(--page-bg) 82%) 100%);
+            background: rgba(231, 238, 241, 0.94);
             z-index: 1003;
             pointer-events: none;
             opacity: 0;
-            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 0.32s cubic-bezier(0.22, 0.8, 0.25, 1);
         }
 
         #pageTransitionOverlay::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(255,255,255,0) 42%, rgba(31, 45, 61, 0.12) 100%);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
         }
 
         body::before {
             content: "";
             position: fixed;
             inset: 0;
-            background: var(--page-bg);
+            background:
+                radial-gradient(circle at 50% 12%, rgba(255,255,255,0.48), transparent 38%),
+                var(--page-bg);
             z-index: -2;
         }
 
-        body.particles-disabled {
-            /* no particles */
-        }
+        body.particles-disabled { /* no particles */ }
 
         #particles-canvas {
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
             z-index: 0;
             pointer-events: none;
+            opacity: 0.12;
         }
 
         .container {
@@ -75,11 +88,10 @@
             align-items: center;
             justify-content: center;
             height: 100vh;
-            padding: 1vh 1.2vw; /* 页面整体外边距：调大=整体更缩进去，调小=三大卡片更贴近屏幕边缘 */
-            transform: scale(0.97);
-            filter: blur(2px);
-            opacity: 0.75;
-            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), filter 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.985);
+            filter: blur(1px);
+            opacity: 0.82;
+            transition: transform 0.32s cubic-bezier(0.22, 0.8, 0.25, 1), filter 0.32s ease, opacity 0.32s ease;
         }
 
         body.page-entered .container,
@@ -90,197 +102,250 @@
         }
 
         body.page-exiting .container {
-            transform: scale(0.97);
-            filter: blur(2px);
-            opacity: 0.75;
+            transform: scale(0.985);
+            filter: blur(1px);
+            opacity: 0.82;
         }
 
-        .main-layout {
-            display: flex;
-            flex-direction: column;
-            width: min(100vw, calc(100vh * 9 / 16)); /* 竖屏主区域宽度：改这里可调整体版心宽窄 */
-            height: 100%;
-            position: relative;
-            gap: 1vh; /* 三个大区块（上/中/下）之间的间距：调大更松，调小更紧凑 */
-        }
+        .report-viewport { padding: 0; }
 
-        .top-panel {
-            flex: 0 0 28vh; /* 顶部区域高度：调大=上方面积更多，调小=给雷达/底部腾空间 */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+        .model-report {
             position: relative;
+            width: min(100vw, calc(100vh * 706 / 1260));
+            height: 100vh;
+            padding: 2.2vh 3.4vh 1.3vh;
             overflow: hidden;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 28px;
-            box-shadow: 0 14px 38px rgba(133, 148, 171, 0.14);
-            padding: 1.2vh 1vw; /* 顶部卡片内边距：影响宣传图离边框的距离 */
-            gap: 0;
+            background: #e7eef1;
+            border: 1px solid rgba(23, 26, 28, 0.42);
+            display: grid;
+            grid-template-rows: 7.4vh 10.2vh 9.1vh minmax(0, 1fr) 11.6vh 3.7vh;
+            gap: 1.35vh;
         }
 
-        .middle-panel {
-            flex: 0 0 42vh; /* 雷达区高度：调大=雷达区更高，调小=给上/下区域腾空间 */
+        .brand-header {
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
             align-items: center;
-            position: relative;
-            overflow: visible;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 32px;
-            box-shadow: 0 18px 42px rgba(133, 148, 171, 0.12);
-            padding: 0.8vh 0.8vw 1.2vh; /* 雷达卡片内边距：调小可让雷达更贴边、更显大 */
-            gap: 0.8vh; /* 雷达图和下方标题之间的距离：调大=标题更往下，调小=标题更贴近雷达 */
+            justify-content: space-between;
+            border-bottom: 1px solid var(--report-rule);
+            padding: 0 0 1.2vh;
         }
 
-        #radarCanvas {
-            width: min(98%, 36vh); /* 雷达显示尺寸：最关键，调大=雷达整体更大 */
-            height: auto;
-            aspect-ratio: 1/1;
-            transform: none;
-            max-width: 920px; /* 雷达最大宽度上限：大屏下想更大就继续调高 */
+        .brand-lockup { display: flex; align-items: center; gap: 1.15vh; }
+
+        .brand-mark {
+            width: 4.1vh;
+            height: 4.1vh;
+            border-radius: 0.62vh;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: #282b2d;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+            transform: rotate(-2deg);
         }
+
+        .brand-mark span {
+            font-family: var(--font-serif);
+            font-size: 2.2vh;
+            font-weight: 700;
+            font-style: italic;
+            transform: rotate(2deg);
+        }
+
+        .brand-name { font-size: 1.55vh; font-weight: 800; letter-spacing: 0.13em; }
+        .brand-subline { margin-top: 0.25vh; color: var(--text-muted); font-size: 1.12vh; letter-spacing: 0.13em; }
+        .report-edition { align-self: flex-start; color: rgba(77,73,68,0.56); font-family: var(--font-serif); font-size: 1.15vh; font-style: italic; letter-spacing: 0.08em; }
+
+        .model-heading {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.6vh;
+        }
+
+        .heading-copy { min-width: 0; }
+        .heading-kicker { margin-bottom: 0.55vh; color: var(--text-muted); font-family: var(--font-serif); font-size: 1.12vh; font-style: italic; letter-spacing: 0.08em; }
 
         .radar-title {
-            font-family: "Orbitron", "Aldrich", "Rajdhani", "HarmonyOS Sans SC", sans-serif;
-            font-size: 2.1rem; /* 雷达区标题字号：调大=雷达下方游戏名更醒目 */
-            font-weight: 700;
+            max-width: 42vh;
             color: var(--text-primary);
-            text-align: center;
-            width: 100%;
-            letter-spacing: 0.08em;
-            line-height: 1.1;
-            margin-top: -2.5vh; /* 标题整体上移：改成更小/更负=更靠上，改大=更靠下 */
-            transition: opacity 0.4s ease, transform 0.4s ease; /* 雷达区标题切换淡入淡出速度 */
+            font-family: var(--font-sans);
+            font-size: clamp(1.05rem, 2.55vh, 2.2rem);
+            font-weight: 500;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            overflow-wrap: anywhere;
+            white-space: normal;
+            transition: opacity 0.28s ease, transform 0.28s ease;
         }
 
-        .radar-disclaimer {
-            position: absolute;
-            top: 1.2vh;
-            right: 1.1vw;
-            font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-            font-size: 0.68rem;
-            color: rgba(95, 111, 132, 0.58);
-            letter-spacing: 0.4px;
-            z-index: 5;
-            pointer-events: none;
-        }
+        .status-stack { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 0.55vh; }
+        .status-badge { height: 2.65vh; padding: 0 0.95vh; border: 1px solid; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.48vh; font-size: 1.08vh; font-weight: 600; white-space: nowrap; }
+        .status-badge i { width: 0.42vh; height: 0.42vh; border-radius: 50%; background: currentColor; }
+        .status-badge-blue { color: var(--report-blue); border-color: #b9d0e4; background: #dfeaf4; }
+        .status-badge-green { color: var(--report-green); border-color: #b7d5c9; background: var(--report-green-soft); }
 
-        .bottom-panel {
-            flex: 1; /* 底部区域剩余高度：上/中区域变小时，这里会自动变大 */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: stretch;
-            padding: 0.8vh 1.2vw; /* 底部整体内边距：大字母被挤时可先调小这里 */
-            gap: 0.45vh; /* 底部各模块间距：调小更紧凑，调大更舒展 */
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 28px;
-            box-shadow: 0 14px 38px rgba(133, 148, 171, 0.12);
-        }
+        .summary-grid { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35vh; transition: opacity 0.28s ease; }
+        .summary-card { min-width: 0; padding: 1.25vh 1.4vh 1.05vh; border: 1px solid var(--card-border); border-radius: 1.25vh; background: var(--card-bg); box-shadow: var(--report-shadow); display: grid; grid-template-rows: auto 1fr auto; }
+        .summary-card-head { display: flex; justify-content: space-between; gap: 0.8vh; align-items: baseline; }
+        .summary-eyebrow { color: #83776d; font-family: var(--font-serif); font-size: 1.12vh; font-style: italic; white-space: nowrap; }
+        .summary-label { color: var(--text-secondary); font-size: 1.08vh; white-space: nowrap; }
+        .summary-main { min-width: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8vh; }
+        .summary-value { overflow: hidden; color: var(--text-primary); font-family: var(--font-serif); font-size: 2.8vh; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
+        .summary-meta { color: var(--report-blue); font-family: var(--font-serif); font-size: 1.38vh; font-weight: 600; white-space: nowrap; }
+        .summary-track { height: 0.3vh; overflow: hidden; border-radius: 999px; background: #dce6ec; }
+        .summary-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--report-blue), #73a0cf); transition: width 0.6s cubic-bezier(0.22, 0.8, 0.25, 1); }
 
-        .info-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 底部信息卡列数：3=一行3个，两行共6个 */
-            gap: 0.8vh 1vw; /* 信息卡之间的间距 */
-            width: 100%;
-            height: 100%;
-            align-content: center;
-            transition: opacity 0.4s ease; /* 底部整组信息卡切换淡入淡出速度 */
-        }
-
-        .info-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
+        .radar-card {
             min-height: 0;
-            padding: 1.1vh 0.9vw; /* 单个信息卡内边距：调大更舒展，调小更紧凑 */
-            border-radius: 18px; /* 单个信息卡圆角 */
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(128, 150, 183, 0.18);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
-            overflow: hidden;
+            padding: 1.25vh 1.45vh 0.9vh;
+            border: 1px solid var(--card-border);
+            border-radius: 1.65vh;
+            background: var(--card-bg);
+            box-shadow: 0 9px 22px rgba(78,98,108,0.11);
+            display: grid;
+            grid-template-rows: 3.4vh minmax(0, 1fr) 2.2vh;
         }
 
-        .info-card-label {
-            font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-            font-size: 0.72rem; /* 信息卡标题字号（如：开发商/平台） */
-            line-height: 1.35;
-            color: var(--text-secondary);
-            margin-bottom: 0.45vh; /* 信息卡标题和内容值之间的距离 */
-        }
+        .radar-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1vh; }
+        .radar-card-header h2 { color: #494744; font-size: 1.12vh; font-weight: 600; white-space: nowrap; }
+        .radar-legend { display: flex; flex-direction: column; gap: 0.35vh; color: var(--text-secondary); font-size: 1.02vh; }
+        .radar-legend span { display: flex; align-items: center; gap: 0.55vh; }
+        .legend-swatch { width: 1.35vh; height: 1.05vh; border: 1px solid; border-radius: 0.25vh; }
+        .legend-current { border-color: var(--report-blue); background: rgba(53,110,173,0.24); }
+        .legend-average { border-color: var(--report-orange); background: var(--report-orange-soft); }
 
-        .info-card-value {
-            font-family: "Orbitron", "Aldrich", "HarmonyOS Sans SC", sans-serif;
-            font-size: 1.02rem; /* 信息卡内容值字号（如：是 / 2020 / PC） */
-            font-weight: 700;
-            color: var(--text-primary);
-            line-height: 1.3;
-            word-break: break-word;
-        }
+        .radar-stage { position: relative; min-height: 0; overflow: hidden; border-radius: 1.1vh; }
+        #radarCanvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 1; will-change: opacity; }
+        .radar-label-layer { position: absolute; inset: 0; z-index: 3; opacity: 1; pointer-events: none; will-change: opacity; }
 
+        .radar-label { position: absolute; z-index: 2; min-width: 7vh; color: var(--text-primary); font-size: 1vh; line-height: 1.22; white-space: nowrap; }
+        .radar-label-name { font-size: 1.08vh; font-weight: 500; }
+        .radar-label-values { margin-top: 0.28vh; display: flex; justify-content: center; gap: 0.58vh; font-size: 1.02vh; font-weight: 700; }
+        .radar-label-current { color: var(--report-blue); }
+        .radar-label-average { color: var(--report-orange); }
+        .radar-rank { display: inline-block; margin-bottom: 0.28vh; padding: 0.22vh 0.55vh; border-radius: 999px; color: var(--report-blue); background: var(--report-blue-soft); font-size: 0.9vh; font-weight: 700; }
+        .radar-label.pos-top, .radar-label.pos-bottom { text-align: center; transform: translate(-50%, -50%); }
+        .radar-label.pos-right { text-align: left; transform: translate(0, -50%); }
+        .radar-label.pos-left { text-align: right; transform: translate(-100%, -50%); }
 
         .game-photo-container {
-            width: 100%;
-            flex: 1; /* 顶部图片可用高度：配合 top-panel 高度一起调整 */
-            min-height: 0;
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            overflow: hidden;
+            border: 1px solid rgba(122,140,148,0.14);
+            border-radius: 1.1vh;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255,255,255,0.92), rgba(244,246,245,0.76) 58%, rgba(229,237,240,0.9)),
+                #f4f3ef;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.48);
+            opacity: 0;
+            transform: scale(0.985);
+            will-change: opacity, transform;
+            pointer-events: none;
+        }
+        .game-photo-container.is-hidden { opacity: 0 !important; }
+        .game-photo { width: 100%; height: 100%; padding: 1.2vh; object-fit: contain; opacity: 0; transform: scale(1.015); transition: opacity 0.3s ease, transform 0.8s cubic-bezier(0.22, 0.8, 0.25, 1); }
+
+        .radar-card-footer { align-self: end; text-align: center; color: var(--text-muted); font-family: var(--font-serif); font-size: 0.9vh; font-style: italic; }
+
+        .info-cards-grid { min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 1vh; transition: opacity 0.28s ease; }
+        .info-card { min-width: 0; padding: 0.75vh 1.05vh; overflow: hidden; border: 1px solid var(--card-border); border-radius: 0.9vh; background: rgba(255,254,252,0.96); display: flex; flex-direction: column; justify-content: center; }
+        .info-card-label { margin-bottom: 0.38vh; color: var(--text-muted); font-size: 0.96vh; line-height: 1.2; }
+        .info-card-value { overflow: hidden; color: var(--text-primary); font-family: var(--font-serif); font-size: 1.28vh; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+
+        .report-footer { border-top: 1px solid var(--report-rule); display: flex; align-items: center; justify-content: space-between; gap: 1vh; color: #56514c; font-family: var(--font-serif); font-size: 0.86vh; }
+        .report-footer p:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .report-signature { flex: 0 0 auto; display: flex; gap: 1vh; font-style: italic; }
+
+        .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+        }
+
+        :focus-visible { outline: 2px solid var(--report-blue); outline-offset: 3px; }
+
+
+        /* 播放准备封套 */
+        #introOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1002;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            border-radius: 22px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.86), rgba(240, 244, 248, 0.96));
-            border: 1px solid rgba(128, 150, 183, 0.16);
-        }
-
-        .game-photo {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-
-
-        /* 准备页面 */
-        #introOverlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: #000;
-            z-index: 1002; /* 必须比粒子 canvas 还要高，才能挡住雷达 */
-            transition: opacity 1s ease;
+            background: var(--page-bg);
+            opacity: 1;
             pointer-events: none;
-            opacity: 1; 
+            transition: opacity 1s ease;
+        }
+
+        #introOverlay::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(255,255,255,0.72), transparent 34%),
+                linear-gradient(rgba(53,110,173,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(53,110,173,0.035) 1px, transparent 1px);
+            background-size: auto, 3.2vh 3.2vh, 3.2vh 3.2vh;
+        }
+
+        .standby-page {
+            position: relative;
+            width: min(100vw, calc(100vh * 706 / 1260));
+            height: 100vh;
+            padding: 2.2vh 3.4vh 1.3vh;
+            border: 1px solid rgba(23,26,28,0.42);
+            background: rgba(231,238,241,0.88);
+            display: grid;
+            grid-template-rows: 7.4vh 1fr 3.7vh;
+        }
+
+        .standby-head {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
+            padding-bottom: 1.2vh;
+            border-bottom: 1px solid var(--report-rule);
         }
 
-        #introOverlay::after {
-            content: "按空格开始";
-            color: rgba(255, 255, 255, 0.4);
-            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-            font-size: 1.5rem;
-            letter-spacing: 5px;
+        .standby-copy { align-self: center; max-width: 40vh; padding-bottom: 7vh; }
+        .standby-copy > span { color: var(--report-blue); font-family: var(--font-serif); font-size: 1.12vh; font-style: italic; letter-spacing: 0.12em; }
+        .standby-copy strong { display: block; margin-top: 1.2vh; font-size: clamp(2rem, 5.2vh, 4rem); font-weight: 500; letter-spacing: -0.055em; line-height: 0.98; }
+        .standby-copy p { margin-top: 2vh; padding-top: 1.5vh; border-top: 1px solid var(--report-rule); color: var(--text-secondary); font-family: var(--font-serif); font-size: 1.25vh; letter-spacing: 0.08em; }
+
+        .standby-foot {
+            border-top: 1px solid var(--report-rule);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-family: var(--font-serif);
+            font-size: 0.9vh;
+            font-style: italic;
+            letter-spacing: 0.08em;
+        }
+
+        .standby-foot span:last-child {
+            color: var(--report-blue);
+            font-family: var(--font-sans);
+            font-size: 1.05vh;
+            font-style: normal;
+            font-weight: 700;
             animation: pulse 2s infinite;
         }
 
         @keyframes pulse {
-            0% { opacity: 0.2; }
-            50% { opacity: 0.8; }
-            100% { opacity: 0.2; }
+            0%, 100% { opacity: 0.38; }
+            50% { opacity: 1; }
         }
 
-        #introOverlay.started::after {
-            display: none;
-        }
+        #introOverlay.started .standby-page { transform: scale(0.99); filter: blur(1px); transition: transform 1s ease, filter 1s ease; }
 
         .session-timer {
             position: fixed;
@@ -356,239 +421,229 @@
         .scene-cg,
         .scene-ending {
             z-index: 3;
-        }
-
-        .scene-intro,
-        .scene-cg,
-        .scene-ending {
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .scene-intro .intro-shell,
-        .scene-cg .cg-shell,
-        .scene-ending .ending-shell {
-            width: min(100vw, calc(100vh * 9 / 16));
+        .scene-page {
+            position: relative;
+            width: min(100vw, calc(100vh * 706 / 1260));
             height: 100vh;
-            transform: scale(0.97);
-            filter: blur(2px);
-            opacity: 0.75;
-            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), filter 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2.2vh 3.4vh 1.3vh;
+            overflow: hidden;
+            border: 1px solid rgba(23, 26, 28, 0.42);
+            background:
+                radial-gradient(circle at 88% 9%, rgba(255,255,255,0.5), transparent 22%),
+                #e7eef1;
+            display: grid;
+            gap: 1.35vh;
+            transform: translateY(1.2vh) scale(0.985);
+            filter: blur(1.5px);
+            opacity: 0.7;
+            transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.25, 1), filter 0.4s ease, opacity 0.4s ease;
         }
 
-        .scene.scene-active .intro-shell,
-        .scene.scene-active .cg-shell,
-        .scene.scene-active .ending-shell {
-            transform: scale(1);
-            filter: blur(0);
-            opacity: 1;
+        .scene.scene-active .scene-page { transform: translateY(0) scale(1); filter: blur(0); opacity: 1; }
+
+        .scene-page::after {
+            content: "";
+            position: absolute;
+            top: 11.1vh;
+            right: -2.4vh;
+            width: 10vh;
+            height: 0.24vh;
+            background: var(--report-blue);
+            opacity: 0.42;
+            transform: rotate(-90deg);
+            transform-origin: center;
         }
 
-        .scene-intro .intro-shell {
-            padding: 3vh 1.2vw;
+        .scene-page-head {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
+            padding-bottom: 1.2vh;
+            border-bottom: 1px solid var(--report-rule);
         }
+
+        .scene-page-footer {
+            align-self: end;
+            min-width: 0;
+            border-top: 1px solid var(--report-rule);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1vh;
+            color: #56514c;
+            font-family: var(--font-serif);
+            font-size: 0.86vh;
+            font-style: italic;
+        }
+
+        .scene-page-footer span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .scene-kicker { margin-bottom: 0.75vh; color: var(--text-muted); font-family: var(--font-serif); font-size: 1.08vh; font-style: italic; letter-spacing: 0.08em; }
+
+        .scene-page > * { opacity: 0; transform: translateY(0.8vh); transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 0.8, 0.25, 1); }
+        .scene.scene-active .scene-page > * { opacity: 1; transform: translateY(0); }
+        .scene.scene-active .scene-page > :nth-child(2) { transition-delay: 0.08s; }
+        .scene.scene-active .scene-page > :nth-child(3) { transition-delay: 0.14s; }
+        .scene.scene-active .scene-page > :nth-child(4) { transition-delay: 0.2s; }
+        .scene.scene-active .scene-page > :nth-child(5) { transition-delay: 0.26s; }
+
+        .scene-intro .intro-shell { grid-template-rows: 7.4vh minmax(0, 1fr) 3.7vh; }
 
         .scene-intro .intro-card {
-            width: 100%;
-            min-height: 62vh;
-            background: var(--card-bg);
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+            padding: 5.2vh 3.2vh 3.4vh;
             border: 1px solid var(--card-border);
-            border-radius: 32px;
-            box-shadow: 0 18px 42px rgba(133, 148, 171, 0.12);
-            padding: 5vh 2vw;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3.2vh;
-            text-align: center;
+            border-radius: 1.65vh;
+            background: var(--card-bg);
+            box-shadow: var(--report-shadow);
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
         }
 
-        .scene-intro .intro-kicker {
-            font-size: 0.88rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
+        .scene-intro .intro-index {
+            position: absolute;
+            top: 3.2vh;
+            right: 3.2vh;
+            color: rgba(53,110,173,0.1);
+            font-family: var(--font-serif);
+            font-size: 9.5vh;
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: -0.08em;
+            line-height: 0.72;
+            text-align: right;
         }
+
+        .scene-intro .intro-copy { position: relative; z-index: 1; align-self: center; max-width: 41vh; padding-bottom: 3vh; }
+        .scene-intro .intro-kicker { margin-bottom: 1.4vh; color: var(--report-blue); font-family: var(--font-serif); font-size: 1.1vh; font-style: italic; letter-spacing: 0.14em; }
 
         .scene-intro .intro-title {
-            font-size: clamp(1.35rem, 3.2vw, 2.4rem);
-            font-weight: 600;
-            line-height: 1.1;
             color: var(--text-primary);
-            white-space: nowrap;
-            max-width: 100%;
-        }
-
-        .scene-intro .intro-bili {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 1vh;
-        }
-
-        .scene-intro .intro-bili-logo {
-            width: min(9vw, 52px);
-            height: auto;
-            display: block;
-            flex: 0 0 auto;
-        }
-
-        .scene-intro .intro-up {
-            font-size: 1.12rem;
-            color: var(--text-secondary);
+            font-size: clamp(2rem, 5.2vh, 4.2rem);
+            font-weight: 500;
+            letter-spacing: -0.055em;
             line-height: 1;
-            text-align: center;
+            overflow-wrap: anywhere;
+            white-space: normal;
         }
 
-        .scene-cg .cg-shell {
-            position: relative;
-            padding: 28px 24px 36px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 28px;
-            box-shadow: 0 14px 38px rgba(133, 148, 171, 0.14);
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
+        .scene-intro .intro-deck { max-width: 34vh; margin-top: 2.2vh; padding-top: 1.5vh; border-top: 1px solid var(--report-rule); color: var(--text-secondary); font-family: var(--font-serif); font-size: 1.3vh; line-height: 1.65; }
 
-        .scene-cg .cg-header {
-            flex: 0 0 8vh;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding-top: 4px;
-        }
+        .scene-intro .intro-meta-grid { position: relative; z-index: 1; padding-top: 1.8vh; border-top: 1px solid var(--report-rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vh; }
+        .scene-intro .intro-meta-block { display: flex; flex-direction: column; gap: 0.65vh; }
+        .scene-intro .intro-meta-block > span { color: var(--text-muted); font-size: 0.95vh; letter-spacing: 0.1em; }
+        .scene-intro .intro-meta-block > strong { font-family: var(--font-serif); font-size: 1.45vh; font-weight: 500; }
+        .scene-intro .intro-attribution { align-items: flex-end; }
+        .scene-intro .intro-bili { display: inline-flex; align-items: center; gap: 0.65vh; color: var(--report-blue); }
+        .scene-intro .intro-bili-logo { width: 2.4vh; height: auto; display: block; flex: 0 0 auto; }
+        .scene-intro .intro-up { color: var(--text-primary); font-family: var(--font-serif); font-size: 1.45vh; font-weight: 500; line-height: 1; }
 
-        .scene-cg .cg-title {
-            font-size: clamp(22px, 3vw, 34px);
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            line-height: 1;
-            color: var(--text-primary);
-        }
+        .scene-cg .cg-shell { grid-template-rows: 7.4vh 8.4vh 2.6vh minmax(0, 1fr) 3.7vh; }
+        .scene-cg .cg-header { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 1.6vh; }
+        .scene-cg .cg-header > div { min-width: 0; }
+        .scene-cg .cg-title { max-width: 39vh; color: var(--text-primary); font-size: clamp(1.35rem, 2.9vh, 2.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; overflow-wrap: anywhere; }
+        .scene-cg .cg-meta { align-self: start; overflow: hidden; color: var(--text-secondary); font-family: var(--font-serif); font-size: 1.02vh; letter-spacing: 0.05em; text-overflow: ellipsis; white-space: nowrap; }
 
-        .scene-cg .cg-gallery {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 16px;
-        }
+        .scene-cg .cg-gallery { min-height: 0; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 1.35vh; }
+        .scene-cg .cg-gallery:has(.cg-slot:only-child) { grid-template-rows: minmax(0, 1fr); }
 
         .scene-cg .cg-slot {
             position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 24px;
+            min-height: 0;
             overflow: hidden;
-            background: rgba(255, 255, 255, 0.94);
+            padding: 1.2vh;
             border: 1px solid var(--card-border);
-            box-shadow: 0 8px 24px rgba(133, 148, 171, 0.10);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .scene-cg .cg-slot img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .scene-cg .cg-slot.is-empty {
-            border-style: dashed;
-            background: rgba(255,255,255,0.86);
-        }
-
-        .scene-cg .cg-empty {
-            padding: 0 20px;
-            text-align: center;
-            font-size: 18px;
-            letter-spacing: 0.08em;
-            color: var(--text-secondary);
-        }
-
-        .scene-cg .cg-footer {
-            flex: 0 0 auto;
-            display: flex;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-size: 14px;
-        }
-
-        .scene-cg .cg-footer strong {
-            color: var(--text-primary);
-        }
-
-        .scene-ending .ending-shell {
-            padding: 2vh 1.2vw;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .scene-ending .ending-card {
-            width: 100%;
-            height: 100%;
+            border-radius: 1.35vh;
             background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 32px;
-            box-shadow: 0 18px 42px rgba(133, 148, 171, 0.12);
-            padding: 3vh 1.4vw;
+            box-shadow: var(--report-shadow);
             display: flex;
-            flex-direction: column;
-            gap: 1.8vh;
+            align-items: center;
+            justify-content: center;
         }
 
-        .scene-ending .ending-title {
-            text-align: center;
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--text-primary);
+        .scene-cg .cg-slot::before {
+            content: attr(data-plate);
+            position: absolute;
+            top: 0.8vh;
+            left: 0.9vh;
+            z-index: 2;
+            min-width: 2.6vh;
+            height: 2.2vh;
+            padding: 0 0.6vh;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            color: var(--report-blue);
+            background: rgba(232,240,247,0.94);
+            font-family: var(--font-serif);
+            font-size: 0.9vh;
+            font-style: italic;
         }
 
-        .scene-ending .ending-section {
-            background: rgba(255,255,255,0.92);
-            border: 1px solid rgba(128, 150, 183, 0.18);
-            border-radius: 22px;
-            padding: 1.6vh 1vw;
+        .scene-cg .cg-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .scene-cg .cg-slot.is-empty { background: linear-gradient(135deg, rgba(255,254,252,0.95), rgba(232,240,247,0.72)); box-shadow: none; }
+        .scene-cg .cg-empty { max-width: 25vh; padding-top: 2vh; color: var(--text-muted); font-family: var(--font-serif); font-size: 1.15vh; font-style: italic; letter-spacing: 0.05em; line-height: 1.5; text-align: center; }
+
+        .scene-ending .ending-shell { grid-template-rows: 7.4vh minmax(0, 1fr) 3.7vh; }
+        .scene-ending .ending-card { min-height: 0; display: grid; grid-template-rows: 10.2vh minmax(0, 1fr) 15.2vh; gap: 1.35vh; }
+        .scene-ending .ending-heading { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 2vh; }
+        .scene-ending .ending-title { color: var(--text-primary); font-size: clamp(1.8rem, 4vh, 3.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+        .scene-ending .ending-subtitle { margin-top: 1vh; color: var(--text-secondary); font-family: var(--font-serif); font-size: 1.15vh; font-style: italic; }
+        .scene-ending .ending-count { flex: 0 0 auto; min-width: 7.3vh; height: 7.3vh; border: 1px solid #b9d0e4; border-radius: 50%; color: var(--report-blue); background: var(--report-blue-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .scene-ending .ending-count strong { font-family: var(--font-serif); font-size: 2.6vh; font-weight: 500; line-height: 0.85; }
+        .scene-ending .ending-count span { margin-top: 0.45vh; font-size: 0.82vh; letter-spacing: 0.12em; }
+
+        .scene-ending .ending-section { min-height: 0; overflow: hidden; padding: 1.45vh 1.55vh; border: 1px solid var(--card-border); border-radius: 1.2vh; background: var(--card-bg); box-shadow: var(--report-shadow); }
+        .scene-ending .ending-label { margin-bottom: 1.1vh; color: var(--text-secondary); font-size: 1.02vh; letter-spacing: 0.06em; }
+        .scene-ending .ending-label span { margin-right: 0.55vh; color: var(--report-blue); font-family: var(--font-serif); font-size: 0.92vh; font-style: italic; }
+        .scene-ending .game-list { height: calc(100% - 2.2vh); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); column-gap: 1.5vh; }
+        .scene-ending .game-list-item { min-width: 0; border-top: 1px solid rgba(205,216,221,0.72); display: grid; grid-template-columns: 2.8vh minmax(0, 1fr); align-items: center; gap: 0.55vh; }
+        .scene-ending .game-list-index { color: var(--report-blue); font-family: var(--font-serif); font-size: 0.92vh; font-style: italic; }
+        .scene-ending .game-list-name { overflow: hidden; color: var(--text-primary); font-size: 1.03vh; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+        .scene-ending .ending-notes-grid { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35vh; }
+        .scene-ending .ending-text { color: var(--text-primary); font-family: var(--font-serif); font-size: 1.08vh; line-height: 1.55; white-space: pre-wrap; }
+
+        @media (max-aspect-ratio: 9 / 16) {
+            .scene-page, .standby-page { width: 100vw; }
+            .scene-page { padding-inline: 2.6vh; }
         }
 
-        .scene-ending .ending-label {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.8vh;
-            letter-spacing: 0.08em;
-        }
-
-        .scene-ending .game-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5vh;
-            font-size: 1rem;
-            color: var(--text-primary);
-        }
-
-        .scene-ending .ending-text {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: var(--text-primary);
-            white-space: pre-wrap;
+        @media (max-height: 760px) {
+            .scene-page { padding-top: 1.5vh; gap: 0.9vh; }
+            .scene-intro .intro-card { padding-top: 3.5vh; }
+            .scene-ending .ending-card { gap: 0.9vh; }
         }
     </style>
 </head>
 <body>
     <audio id="bgMusic"></audio>
     <div id="pageTransitionOverlay"></div>
-    <div id="introOverlay"></div>
+    <div id="introOverlay" aria-label="播放准备页">
+        <div class="standby-page" aria-hidden="true">
+            <div class="standby-head">
+                <div class="brand-lockup">
+                    <div class="brand-mark"><span>B</span></div>
+                    <div>
+                        <div class="brand-name">BUTTER RADAR</div>
+                        <div class="brand-subline">游戏评测坐标</div>
+                    </div>
+                </div>
+                <div class="report-edition">EDITORIAL REVIEW</div>
+            </div>
+            <div class="standby-copy">
+                <span>ISSUE READY</span>
+                <strong>本期评测报告</strong>
+                <p>主观坐标 · 作品档案 · 精选图像</p>
+            </div>
+            <div class="standby-foot"><span>BUTTER RADAR ARCHIVE</span><span>PRESS SPACE</span></div>
+        </div>
+    </div>
 
     <div id="featuredBgContainer" class="featured-bg-container"></div>
 
@@ -596,72 +651,168 @@
     <div class="session-timer" id="sessionTimer">00:00:00</div>
 
     <section class="scene scene-radar" id="scene-radar">
-        <div class="container">
-            <div class="main-layout">
-                <div class="top-panel">
-                    <div class="game-photo-container" id="photoContainer">
-                        <img id="gamePhoto" class="game-photo" src="" alt="">
+        <div class="container report-viewport">
+            <main class="model-report" aria-labelledby="gameName">
+                <header class="brand-header">
+                    <div class="brand-lockup">
+                        <div class="brand-mark" aria-hidden="true"><span>B</span></div>
+                        <div>
+                            <div class="brand-name">BUTTER RADAR</div>
+                            <div class="brand-subline">游戏评测坐标</div>
+                        </div>
                     </div>
-                </div>
-                <div class="middle-panel">
-                    <div class="radar-disclaimer">数据仅由本人主观决定</div>
-                    <canvas id="radarCanvas" width="1600" height="1600"></canvas>
-                    <div class="radar-title" id="gameName"></div>
-                </div>
-                <div class="bottom-panel">
-                    <div class="info-cards-grid" id="infoCardsGrid"></div>
-                </div>
-            </div>
+                    <div class="report-edition" id="reportEdition">EDITORIAL REVIEW</div>
+                </header>
+
+                <section class="model-heading">
+                    <div class="heading-copy">
+                        <div class="heading-kicker">GAME REVIEW · 本期雷达</div>
+                        <h1 class="radar-title" id="gameName"></h1>
+                    </div>
+                    <div class="status-stack" aria-label="评测状态">
+                        <span class="status-badge status-badge-blue"><i></i>主观评测</span>
+                        <span class="status-badge status-badge-green"><i></i>本期样本</span>
+                    </div>
+                </section>
+
+                <section class="summary-grid" id="summaryCards" aria-label="核心评测摘要"></section>
+
+                <section class="radar-card" aria-labelledby="radarCardTitle">
+                    <header class="radar-card-header">
+                        <div class="radar-legend" id="radarLegend">
+                            <span><i class="legend-swatch legend-current"></i>当前作品</span>
+                            <span><i class="legend-swatch legend-average"></i>本期样本均值</span>
+                        </div>
+                        <h2 id="radarCardTitle">六维主观雷达图</h2>
+                    </header>
+                    <div class="radar-stage">
+                        <div class="game-photo-container" id="photoContainer">
+                            <img id="gamePhoto" class="game-photo" src="" alt="">
+                        </div>
+                        <canvas id="radarCanvas" width="1600" height="1600" role="img" aria-label="当前作品六维评分雷达图"></canvas>
+                        <div class="radar-label-layer" id="radarLabelLayer" aria-hidden="true"></div>
+                        <ul class="sr-only" id="radarAccessibleData"></ul>
+                    </div>
+                    <footer class="radar-card-footer" id="radarFootnote">橙色表示本期样本均值，不代表外部行业基准</footer>
+                </section>
+
+                <section class="info-cards-grid metadata-grid" id="infoCardsGrid" aria-label="作品元数据"></section>
+
+                <footer class="report-footer">
+                    <p id="reportFooterNote">注：评分为作者主观判断；均值与排名仅基于本期作品。</p>
+                    <p class="report-signature"><span id="reportSeries"></span><span id="reportPosition"></span></p>
+                </footer>
+            </main>
         </div>
     </section>
 
     <section class="scene scene-intro" id="scene-intro">
-        <div class="intro-shell">
-            <div class="intro-card">
-                <div class="intro-kicker">video intro</div>
-                <div class="intro-title" id="introTitle"></div>
-                <div class="intro-bili">
-                    <svg class="intro-bili-logo" viewBox="0 0 256 220" aria-label="bilibili logo" role="img">
-                        <rect x="44" y="54" width="168" height="122" rx="26" fill="#ff6699"></rect>
-                        <rect x="62" y="74" width="132" height="84" rx="18" fill="#ffffff"></rect>
-                        <path d="M96 24 L118 52" stroke="#ff6699" stroke-width="14" stroke-linecap="round"></path>
-                        <path d="M160 24 L138 52" stroke="#ff6699" stroke-width="14" stroke-linecap="round"></path>
-                        <path d="M98 95 L98 129" stroke="#ff6699" stroke-width="14" stroke-linecap="round"></path>
-                        <path d="M158 95 L158 129" stroke="#ff6699" stroke-width="14" stroke-linecap="round"></path>
-                        <path d="M74 178 C96 198 116 206 128 206 C140 206 160 198 182 178" stroke="#ff6699" stroke-width="14" stroke-linecap="round" fill="none"></path>
-                    </svg>
-                    <div class="intro-up" id="introUpName"></div>
+        <div class="intro-shell scene-page">
+            <header class="scene-page-head">
+                <div class="brand-lockup">
+                    <div class="brand-mark" aria-hidden="true"><span>B</span></div>
+                    <div>
+                        <div class="brand-name">BUTTER RADAR</div>
+                        <div class="brand-subline">游戏评测坐标</div>
+                    </div>
                 </div>
-            </div>
+                <div class="report-edition">ISSUE OPENING</div>
+            </header>
+            <main class="intro-card">
+                <div class="intro-index" aria-hidden="true">BR<br>01</div>
+                <div class="intro-copy">
+                    <div class="intro-kicker">EDITORIAL GAME REPORT</div>
+                    <h1 class="intro-title" id="introTitle"></h1>
+                    <p class="intro-deck" id="introDeck"></p>
+                </div>
+                <div class="intro-meta-grid">
+                    <div class="intro-meta-block">
+                        <span>本期收录</span>
+                        <strong id="introSequenceLabel"></strong>
+                    </div>
+                    <div class="intro-meta-block intro-attribution">
+                        <span>策划 / 评测</span>
+                        <div class="intro-bili">
+                            <svg class="intro-bili-logo" viewBox="0 0 256 220" aria-label="bilibili logo" role="img">
+                                <rect x="44" y="54" width="168" height="122" rx="26" fill="currentColor"></rect>
+                                <rect x="62" y="74" width="132" height="84" rx="18" fill="#ffffff"></rect>
+                                <path d="M96 24 L118 52" stroke="currentColor" stroke-width="14" stroke-linecap="round"></path>
+                                <path d="M160 24 L138 52" stroke="currentColor" stroke-width="14" stroke-linecap="round"></path>
+                                <path d="M98 95 L98 129" stroke="currentColor" stroke-width="14" stroke-linecap="round"></path>
+                                <path d="M158 95 L158 129" stroke="currentColor" stroke-width="14" stroke-linecap="round"></path>
+                                <path d="M74 178 C96 198 116 206 128 206 C140 206 160 198 182 178" stroke="currentColor" stroke-width="14" stroke-linecap="round" fill="none"></path>
+                            </svg>
+                            <strong class="intro-up" id="introUpName"></strong>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="scene-page-footer"><span>主观判断，仅供作品发现参考</span><span>OPENING · 01</span></footer>
         </div>
     </section>
 
     <section class="scene scene-cg" id="scene-cg">
-        <div class="cg-shell">
-            <div class="cg-header">
-                <div class="cg-title">CG展示</div>
-            </div>
+        <div class="cg-shell scene-page">
+            <header class="scene-page-head">
+                <div class="brand-lockup">
+                    <div class="brand-mark" aria-hidden="true"><span>B</span></div>
+                    <div>
+                        <div class="brand-name">BUTTER RADAR</div>
+                        <div class="brand-subline">游戏评测坐标</div>
+                    </div>
+                </div>
+                <div class="report-edition" id="cgSequenceLabel">SELECTED CG</div>
+            </header>
+            <section class="cg-header">
+                <div>
+                    <div class="scene-kicker">IMAGE PLATES · 精选图像</div>
+                    <h1 class="cg-title" id="cgGameTitle"></h1>
+                </div>
+                <span class="status-badge status-badge-blue"><i></i>图像资料</span>
+            </section>
+            <div class="cg-meta" id="cgMetaLabel"></div>
             <div class="cg-gallery" id="cgGallery"></div>
+            <footer class="scene-page-footer"><span id="cgFooterNote">图像完整显示，未作裁切</span><span>ESC · 返回雷达</span></footer>
         </div>
     </section>
 
     <section class="scene scene-ending" id="scene-ending">
-        <div class="ending-shell">
-            <div class="ending-card">
-                <div class="ending-title">本期视频信息</div>
-                <div class="ending-section">
-                    <div class="ending-label">本次提到的游戏</div>
+        <div class="ending-shell scene-page">
+            <header class="scene-page-head">
+                <div class="brand-lockup">
+                    <div class="brand-mark" aria-hidden="true"><span>B</span></div>
+                    <div>
+                        <div class="brand-name">BUTTER RADAR</div>
+                        <div class="brand-subline">游戏评测坐标</div>
+                    </div>
+                </div>
+                <div class="report-edition">ISSUE COLOPHON</div>
+            </header>
+            <main class="ending-card">
+                <section class="ending-heading">
+                    <div>
+                        <div class="scene-kicker">END OF REPORT · 本期结刊</div>
+                        <h1 class="ending-title">本期报告完成</h1>
+                        <p class="ending-subtitle" id="endingSubtitle"></p>
+                    </div>
+                    <div class="ending-count"><strong id="endingGameCount">00</strong><span>作品</span></div>
+                </section>
+                <section class="ending-section ending-directory">
+                    <div class="ending-label"><span>INDEX</span> 本次提到的游戏</div>
                     <div class="game-list" id="endingGameList"></div>
+                </section>
+                <div class="ending-notes-grid">
+                    <section class="ending-section">
+                        <div class="ending-label"><span>SOUND</span> BGM</div>
+                        <div class="ending-text" id="endingBgm"></div>
+                    </section>
+                    <section class="ending-section">
+                        <div class="ending-label"><span>REFERENCE</span> 灵感来源</div>
+                        <div class="ending-text" id="endingInspiration"></div>
+                    </section>
                 </div>
-                <div class="ending-section">
-                    <div class="ending-label">BGM</div>
-                    <div class="ending-text" id="endingBgm"></div>
-                </div>
-                <div class="ending-section">
-                    <div class="ending-label">灵感来源</div>
-                    <div class="ending-text" id="endingInspiration"></div>
-                </div>
-            </div>
+            </main>
+            <footer class="scene-page-footer"><span id="endingSequenceSummary"></span><span>BUTTER RADAR · END</span></footer>
         </div>
     </section>
 
@@ -693,7 +844,9 @@
             BASE_MAX_SCORES: [1, 1, 1, 1, 1, 1],
             MIN_SCORES: [0, 0, 0, 0, 0, 0],
             ANIM_DURATION: 1500,
-            DEFAULT_DURATION: 8000,
+            DEFAULT_DURATION: 10000,
+            COVER_DISPLAY_DURATION: 2800,
+            COVER_FADE_DURATION: 600,
             SHOW_DESC: false,
             LABEL_MARGIN: 132,
             LABEL_FONT_SIZE: 80,
@@ -703,29 +856,29 @@
         };
 
         window.GAME_LIST = window.GAME_LIST || [
-            { name: "赛博朋克2077", grades: ['A', 'B', 'A', 'S', 'B', 'S'], overallGrade: 'A', desc: "夜之城的传奇，虽有缺陷但无可替代", colorIndex: 2, duration: 8000, cgImages: [
+            { name: "赛博朋克2077", grades: ['A', 'B', 'A', 'S', 'B', 'S'], overallGrade: 'A', desc: "夜之城的传奇，虽有缺陷但无可替代", colorIndex: 2, duration: 10000, cgImages: [
                 { basePath: './pic/赛博朋克2077-cg-1', alt: '赛博朋克2077 CG 1' },
                 { basePath: './pic/赛博朋克2077-cg-2', alt: '赛博朋克2077 CG 2' },
                 { basePath: './pic/赛博朋克2077-cg-3', alt: '赛博朋克2077 CG 3' }
             ], usesLargeAI: '否', developer: 'CD Projekt Red', releaseYear: '2020', platform: 'PC / PS5 / XSX', genre: '开放世界RPG', language: '中 / 英 / 日' },
-            { name: "Elden Ring", grades: ['B', 'S', 'C', 'S', 'S', 'S'], overallGrade: 'S', desc: "交界地的史诗，开放世界的标杆", colorIndex: 5, duration: 8000, cgImages: [
+            { name: "Elden Ring", grades: ['B', 'S', 'C', 'S', 'S', 'S'], overallGrade: 'S', desc: "交界地的史诗，开放世界的标杆", colorIndex: 5, duration: 10000, cgImages: [
                 { basePath: './pic/Elden Ring-cg-1', alt: 'Elden Ring CG 1' },
                 { basePath: './pic/Elden Ring-cg-2', alt: 'Elden Ring CG 2' },
                 { basePath: './pic/Elden Ring-cg-3', alt: 'Elden Ring CG 3' }
             ], usesLargeAI: '否', developer: 'FromSoftware', releaseYear: '2022', platform: 'PC / PS5 / XSX', genre: '魂系动作RPG', language: '中 / 英 / 日' },
-            { name: "原神", grades: ['S', 'A', 'S', 'S', 'A', 'S'], overallGrade: 'S', desc: "国产之光，持续进化的提瓦特", colorIndex: 0, duration: 8000, cgImages: [
+            { name: "原神", grades: ['S', 'A', 'S', 'S', 'A', 'S'], overallGrade: 'S', desc: "国产之光，持续进化的提瓦特", colorIndex: 0, duration: 10000, cgImages: [
                 { basePath: './pic/原神-cg-1', alt: '原神 CG 1' },
                 { basePath: './pic/原神-cg-2', alt: '原神 CG 2' },
                 { basePath: './pic/原神-cg-3', alt: '原神 CG 3' }
             ], usesLargeAI: '是', developer: 'miHoYo', releaseYear: '2020', platform: 'PC / 手机 / PS5', genre: '开放世界ARPG', language: '中 / 英 / 日' },
-            { name: "守望先锋", grades: ['C', 'S', 'A', 'B', 'A', 'S'], overallGrade: 'A', desc: "英雄永存，需要更多新内容", colorIndex: 3, duration: 8000, cgImages: [
+            { name: "守望先锋", grades: ['C', 'S', 'A', 'B', 'A', 'S'], overallGrade: 'A', desc: "英雄永存，需要更多新内容", colorIndex: 3, duration: 10000, cgImages: [
                 { basePath: './pic/守望先锋-cg-1', alt: '守望先锋 CG 1' },
                 { basePath: './pic/守望先锋-cg-2', alt: '守望先锋 CG 2' },
                 { basePath: './pic/守望先锋-cg-3', alt: '守望先锋 CG 3' }
             ], usesLargeAI: '否', developer: 'Blizzard', releaseYear: '2016', platform: 'PC / 主机', genre: '团队FPS', language: '中 / 英 / 韩' }
         ];
 
-        window.ROCK_RADAR_ASSETS = window.ROCK_RADAR_ASSETS || Object.freeze({});
+        window.BUTTER_RADAR_ASSETS = window.BUTTER_RADAR_ASSETS || Object.freeze({});
     </script>
     <script>
         const COLOR_PRESETS = [
@@ -773,6 +926,34 @@
         const transitionDuration = CONFIG.PAGE_TRANSITION_DURATION || 400;
         const gamelist = window.GAME_LIST;
 
+        function countHighGrades(grades) {
+            return grades.filter(function(grade) { return grade === 'S' || grade === 'A'; }).length;
+        }
+
+        function rankDescending(values) {
+            return values.map(function(value, index) {
+                return {
+                    index: index,
+                    rank: 1 + values.filter(function(candidate) { return candidate > value; }).length
+                };
+            }).sort(function(a, b) { return a.index - b.index; }).map(function(item) { return item.rank; });
+        }
+
+        const sourcePoints = gamelist.map(function(game) {
+            return game.grades.map(function(grade) { return gradeToPosition(grade); });
+        });
+        const sampleMeanScores = new Array(CONFIG.VERTEX_COUNT).fill(0).map(function(_, dimensionIndex) {
+            const total = sourcePoints.reduce(function(sum, points) { return sum + (points[dimensionIndex] || 0); }, 0);
+            return sourcePoints.length ? total / sourcePoints.length : 0;
+        });
+        const sampleTotals = sourcePoints.map(function(points) {
+            return points.reduce(function(sum, value) { return sum + value; }, 0);
+        });
+        const overallSampleRanks = rankDescending(sampleTotals);
+        const dimensionSampleRanks = new Array(CONFIG.VERTEX_COUNT).fill(0).map(function(_, dimensionIndex) {
+            return rankDescending(sourcePoints.map(function(points) { return points[dimensionIndex] || 0; }));
+        });
+
         // 游戏评测数据
         // grades: [剧情, 玩法, 色气, 体量, 创新性, CG质量] 各维度字母评级 S/A/B/C/D
         // overallGrade: 综合评级
@@ -780,16 +961,23 @@
         // colorIndex: 对应 COLOR_PRESETS 索引 (0-19)
         // duration: 该条目持续显示时间 (ms)，默认由 CONFIG.DEFAULT_DURATION 决定
 
-        const games = gamelist.map(g => {
+        const games = gamelist.map(function(g, gameIndex) {
+            const points = sourcePoints[gameIndex];
             const preset = (g.colorIndex !== undefined) ? COLOR_PRESETS[g.colorIndex] : getNextColor();
 
             return {
                 ...g,
-                // 将字母评级转换为归一化位置值用于雷达动画
-                points: g.grades.map(grade => gradeToPosition(grade)),
+                points: points,
+                highGradeCount: countHighGrades(g.grades),
+                overallSampleRank: overallSampleRanks[gameIndex],
+                dimensionSampleRanks: dimensionSampleRanks.map(function(ranks) { return ranks[gameIndex]; }),
+                normalizedTotal: points.reduce(function(sum, value) { return sum + value; }, 0) / CONFIG.VERTEX_COUNT,
                 isFeatured: featuredList.includes(g.name),
                 duration: g.duration || CONFIG.DEFAULT_DURATION,
-                ...preset
+                ...preset,
+                color: '#356ead',
+                bg1: '#e7eef1',
+                bg2: '#dce6ea'
             };
         });
 
@@ -849,7 +1037,14 @@
         let targetScores = [...CONFIG.MIN_SCORES];
         let animProgress = 1;
         let animStartTime = 0;
+        let animStartTimelineTime = 0;
         let timelineStartTime = 0;
+        let uiTransitionToken = 0;
+        let photoLoadToken = 0;
+        let currentSegmentHasCover = false;
+        let currentSegmentCoverResolved = false;
+        let currentRadarPhase = '';
+        let radarAnimationGameIndex = -1;
 
         let activeHighlightDim = -1;
         let dimHighlightLevels = new Array(CONFIG.VERTEX_COUNT).fill(0);
@@ -958,7 +1153,7 @@
         }
 
         function getInlineAsset(basePath) {
-            const assets = window.ROCK_RADAR_ASSETS || {};
+            const assets = window.BUTTER_RADAR_ASSETS || {};
             const extensions = CONFIG.IMAGE_EXTENSIONS || ['webp', 'jpg', 'png', 'jpeg'];
             for (let idx = 0; idx < extensions.length; idx++) {
                 const key = basePath + '.' + extensions[idx];
@@ -1041,6 +1236,8 @@
 
         function clearSceneFlow() {
             nextSceneGeneration();
+            uiTransitionToken += 1;
+            photoLoadToken += 1;
             clearSceneTimers();
             clearTransitionTimers();
         }
@@ -1158,6 +1355,8 @@
             if (generation !== sceneGeneration) return;
             document.getElementById('introTitle').textContent = VIDEO_META.title || '视频标题待填写';
             document.getElementById('introUpName').textContent = VIDEO_META.upName || 'UP主名称待填写';
+            document.getElementById('introSequenceLabel').textContent = String(games.length).padStart(2, '0') + ' 部作品';
+            document.getElementById('introDeck').textContent = '以六维主观坐标记录本期作品，在封面、评测与图像资料之间建立一份可供快速阅读的编辑档案。';
             introTimer = setTimeout(function() {
                 if (generation !== sceneGeneration || activeScene !== SCENES.INTRO) return;
                 enterRadarScene(0);
@@ -1224,10 +1423,14 @@
         function renderCgScene(gameIndex) {
             const game = games[gameIndex];
             const cgGallery = document.getElementById('cgGallery');
-            cgGallery.innerHTML = '';
+            cgGallery.replaceChildren();
             if (!game) return Promise.resolve(false);
 
             document.documentElement.style.setProperty('--theme-color', game.color || '#4e7fc4');
+            document.getElementById('cgGameTitle').textContent = game.name;
+            document.getElementById('cgSequenceLabel').textContent = 'PLATE ' + String(gameIndex + 1).padStart(2, '0') + ' / ' + String(games.length).padStart(2, '0');
+            document.getElementById('cgMetaLabel').textContent = [game.developer, game.genre, game.platform].filter(Boolean).join(' · ') || 'SELECTED IMAGE ARCHIVE';
+            document.getElementById('cgFooterNote').textContent = '图像完整显示，' + (gameIndex >= games.length - 1 ? '展示后进入本期结刊' : '展示后自动进入下一作品');
             const cgImages = getGameCgImages(game).slice(0, 2);
             if (!cgImages.length) {
                 return Promise.resolve(false);
@@ -1237,6 +1440,7 @@
                 return new Promise(function(resolve) {
                     var slot = document.createElement('div');
                     slot.className = 'cg-slot is-empty';
+                    slot.dataset.plate = String(index + 1).padStart(2, '0');
                     var empty = document.createElement('div');
                     empty.className = 'cg-empty';
                     empty.textContent = '正在加载第 ' + (index + 1) + ' 张 CG...';
@@ -1315,12 +1519,24 @@
                 const gameListEl = document.getElementById('endingGameList');
                 const bgmEl = document.getElementById('endingBgm');
                 const inspirationEl = document.getElementById('endingInspiration');
-                gameListEl.innerHTML = '';
-                games.forEach(function(game) {
+                gameListEl.replaceChildren();
+                games.forEach(function(game, index) {
                     var item = document.createElement('div');
-                    item.textContent = game.name;
+                    item.className = 'game-list-item';
+                    var itemIndex = document.createElement('span');
+                    itemIndex.className = 'game-list-index';
+                    itemIndex.textContent = String(index + 1).padStart(2, '0');
+                    var itemName = document.createElement('span');
+                    itemName.className = 'game-list-name';
+                    itemName.textContent = game.name;
+                    itemName.title = game.name;
+                    item.appendChild(itemIndex);
+                    item.appendChild(itemName);
                     gameListEl.appendChild(item);
                 });
+                document.getElementById('endingGameCount').textContent = String(games.length).padStart(2, '0');
+                document.getElementById('endingSubtitle').textContent = VIDEO_META.title || '本期游戏评测坐标';
+                document.getElementById('endingSequenceSummary').textContent = String(games.length).padStart(2, '0') + ' 部作品 · 策划 / 评测 ' + (VIDEO_META.upName || '待填写');
                 bgmEl.textContent = VIDEO_META.bgm || 'BGM 待填写';
                 inspirationEl.textContent = VIDEO_META.inspiration || '灵感来源待填写';
                 isPaused = true;
@@ -1406,10 +1622,10 @@
             const params = new URLSearchParams(window.location.search);
             const fromIntro = params.get('from') === 'intro';
             const resumeValue = params.get('resume');
-            const storedReturnIndex = sessionStorage.getItem('rockRadarReturnIndex');
+            const storedReturnIndex = sessionStorage.getItem('butterRadarReturnIndex');
 
             if (storedReturnIndex !== null) {
-                sessionStorage.removeItem('rockRadarReturnIndex');
+                sessionStorage.removeItem('butterRadarReturnIndex');
                 const resumeIndex = parseInt(storedReturnIndex, 10);
                 enterRadarScene(Number.isNaN(resumeIndex) ? 0 : Math.min(Math.max(resumeIndex, 0), games.length - 1), { resetTimeline: false });
                 return true;
@@ -1451,6 +1667,147 @@
         }
 
 
+        function startRadarAnimationForCurrentGame() {
+            if (currentIndex < 0 || radarAnimationGameIndex === currentIndex) return;
+            startScores = [].concat(CONFIG.MIN_SCORES);
+            currentScores = [].concat(CONFIG.MIN_SCORES);
+            targetScores = games[currentIndex].grades.map(function(grade) { return gradeToPosition(grade); });
+            animProgress = 0;
+            animStartTime = performance.now();
+            animStartTimelineTime = globalCurrentTime;
+            radarAnimationGameIndex = currentIndex;
+        }
+
+        function applyRadarStagePhase() {
+            if (currentIndex < 0 || !timeSegments[currentIndex]) return;
+
+            var photoContainer = document.getElementById('photoContainer');
+            var photoEl = document.getElementById('gamePhoto');
+            var radarLabelLayer = document.getElementById('radarLabelLayer');
+            var segmentElapsed = Math.max(0, globalCurrentTime - timeSegments[currentIndex].start);
+            var coverDuration = Number(CONFIG.COVER_DISPLAY_DURATION) || 2800;
+            var fadeDuration = Math.max(1, Number(CONFIG.COVER_FADE_DURATION) || 600);
+            var phase = 'loading';
+            var coverOpacity = 0;
+            var radarOpacity = 0;
+
+            if (currentSegmentCoverResolved && !currentSegmentHasCover) {
+                phase = 'radar-no-cover';
+                radarOpacity = 1;
+            } else if (currentSegmentHasCover && segmentElapsed < coverDuration) {
+                phase = 'cover';
+                coverOpacity = 1;
+            } else if (currentSegmentHasCover && segmentElapsed < coverDuration + fadeDuration) {
+                phase = 'crossfade';
+                var progress = Math.max(0, Math.min(1, (segmentElapsed - coverDuration) / fadeDuration));
+                coverOpacity = 1 - progress;
+                radarOpacity = progress;
+            } else if (currentSegmentHasCover || currentSegmentCoverResolved) {
+                phase = 'radar';
+                radarOpacity = 1;
+            }
+
+            photoContainer.style.opacity = String(coverOpacity);
+            photoContainer.style.transform = 'scale(' + (0.985 + coverOpacity * 0.015).toFixed(3) + ')';
+            photoEl.style.opacity = currentSegmentHasCover ? '1' : '0';
+            photoEl.style.transform = currentSegmentHasCover ? 'scale(1)' : 'scale(1.015)';
+            radarCanvas.style.opacity = String(radarOpacity);
+            radarLabelLayer.style.opacity = String(radarOpacity);
+
+            if (radarOpacity > 0 && radarAnimationGameIndex !== currentIndex) {
+                startRadarAnimationForCurrentGame();
+            }
+            currentRadarPhase = phase;
+        }
+
+        function createSummaryCard(eyebrow, label, value, meta, progress) {
+            var card = document.createElement('article');
+            card.className = 'summary-card';
+
+            var head = document.createElement('div');
+            head.className = 'summary-card-head';
+            var eyebrowEl = document.createElement('span');
+            eyebrowEl.className = 'summary-eyebrow';
+            eyebrowEl.textContent = eyebrow;
+            var labelEl = document.createElement('span');
+            labelEl.className = 'summary-label';
+            labelEl.textContent = label;
+            head.appendChild(eyebrowEl);
+            head.appendChild(labelEl);
+
+            var main = document.createElement('div');
+            main.className = 'summary-main';
+            var valueEl = document.createElement('strong');
+            valueEl.className = 'summary-value';
+            valueEl.textContent = value;
+            var metaEl = document.createElement('span');
+            metaEl.className = 'summary-meta';
+            metaEl.textContent = meta;
+            main.appendChild(valueEl);
+            main.appendChild(metaEl);
+
+            var track = document.createElement('div');
+            track.className = 'summary-track';
+            var fill = document.createElement('span');
+            fill.style.width = Math.max(0, Math.min(100, progress * 100)).toFixed(1) + '%';
+            track.appendChild(fill);
+
+            card.appendChild(head);
+            card.appendChild(main);
+            card.appendChild(track);
+            return card;
+        }
+
+        function renderRadarLabels(game) {
+            var layer = document.getElementById('radarLabelLayer');
+            var accessibleList = document.getElementById('radarAccessibleData');
+            layer.replaceChildren();
+            accessibleList.replaceChildren();
+
+            var positions = [
+                { x: 50, y: 7, className: 'pos-top' },
+                { x: 78, y: 28, className: 'pos-right' },
+                { x: 78, y: 72, className: 'pos-right' },
+                { x: 50, y: 94, className: 'pos-bottom' },
+                { x: 22, y: 72, className: 'pos-left' },
+                { x: 22, y: 28, className: 'pos-left' }
+            ];
+
+            CONFIG.DIM_NAMES.forEach(function(dimensionName, dimensionIndex) {
+                var label = document.createElement('div');
+                label.className = 'radar-label ' + positions[dimensionIndex].className;
+                label.style.left = positions[dimensionIndex].x + '%';
+                label.style.top = positions[dimensionIndex].y + '%';
+
+                var rank = document.createElement('span');
+                rank.className = 'radar-rank';
+                rank.textContent = '#' + game.dimensionSampleRanks[dimensionIndex] + '/' + games.length;
+                var name = document.createElement('div');
+                name.className = 'radar-label-name';
+                name.textContent = dimensionName;
+                var values = document.createElement('div');
+                values.className = 'radar-label-values';
+                var current = document.createElement('span');
+                current.className = 'radar-label-current';
+                current.textContent = game.grades[dimensionIndex];
+                var average = document.createElement('span');
+                average.className = 'radar-label-average';
+                average.textContent = sampleMeanScores[dimensionIndex].toFixed(2);
+                values.appendChild(current);
+                values.appendChild(average);
+                label.appendChild(rank);
+                label.appendChild(name);
+                label.appendChild(values);
+                layer.appendChild(label);
+
+                var accessibleItem = document.createElement('li');
+                accessibleItem.textContent = dimensionName + '：当前评级 ' + game.grades[dimensionIndex] +
+                    '，本期样本均值 ' + sampleMeanScores[dimensionIndex].toFixed(2) +
+                    '，本期样本排名第 ' + game.dimensionSampleRanks[dimensionIndex] + '，共 ' + games.length + ' 项。';
+                accessibleList.appendChild(accessibleItem);
+            });
+        }
+
         /**
          * 调度并执行UI的淡出过渡，然后调用核心切换逻辑
          * @param {Object} game - 即将展示的游戏数据对象
@@ -1459,57 +1816,98 @@
         function updateUI(game, isFirst = false) {
             var nameEl = document.getElementById('gameName');
             var infoCardsGrid = document.getElementById('infoCardsGrid');
+            var summaryCards = document.getElementById('summaryCards');
+            var radarLabelLayer = document.getElementById('radarLabelLayer');
             var photoEl = document.getElementById('gamePhoto');
+            var photoContainer = document.getElementById('photoContainer');
+            var transitionToken = ++uiTransitionToken;
+            photoLoadToken += 1;
+            currentSegmentHasCover = false;
+            currentSegmentCoverResolved = false;
+            currentRadarPhase = '';
+            radarAnimationGameIndex = -1;
+            photoContainer.classList.add('is-hidden');
+            photoContainer.style.opacity = '0';
+            photoEl.style.opacity = '0';
+            radarCanvas.style.opacity = '0';
+            radarLabelLayer.style.opacity = '0';
 
             if (!isFirst) {
                 nameEl.style.animation = 'none';
                 nameEl.classList.add('fade-out');
                 infoCardsGrid.style.opacity = '0';
-                photoEl.style.transform = 'translateY(12px)';
+                summaryCards.style.opacity = '0';
+                radarLabelLayer.style.opacity = '0';
                 photoEl.style.opacity = '0';
 
                 setTimeout(function() {
-                    performTransition(game, isFirst);
-                }, 400);
-            } else {
-                performTransition(game, isFirst);
+                    if (transitionToken !== uiTransitionToken || activeScene !== SCENES.RADAR) return;
+                    performTransition(game, isFirst, transitionToken);
+                }, transitionDuration);
+            } else if (transitionToken === uiTransitionToken) {
+                performTransition(game, isFirst, transitionToken);
             }
         }
 
-        function performTransition(game, isFirst) {
+        function performTransition(game, isFirst, transitionToken) {
+            if (transitionToken !== uiTransitionToken || activeScene !== SCENES.RADAR) return;
+            var gameIndex = games.indexOf(game);
             var nameEl = document.getElementById('gameName');
             var infoCardsGrid = document.getElementById('infoCardsGrid');
+            var summaryCards = document.getElementById('summaryCards');
+            var radarLabelLayer = document.getElementById('radarLabelLayer');
             var photoEl = document.getElementById('gamePhoto');
+            var photoContainer = document.getElementById('photoContainer');
             var featuredContainer = document.getElementById('featuredBgContainer');
 
-            targetThemeColor = game.color;
-            document.documentElement.style.setProperty('--theme-color', game.color);
-            document.documentElement.style.setProperty('--bg-color-1', game.bg1);
-            document.documentElement.style.setProperty('--bg-color-2', game.bg2);
+            targetThemeColor = '#356ead';
+            document.documentElement.style.setProperty('--theme-color', '#356ead');
+            document.documentElement.style.setProperty('--bg-color-1', '#e7eef1');
+            document.documentElement.style.setProperty('--bg-color-2', '#dce6ea');
 
             nameEl.classList.remove('fade-out');
-            infoCardsGrid.innerHTML = '';
+            nameEl.textContent = game.name;
+            nameEl.removeAttribute('title');
+            document.getElementById('reportEdition').textContent = (VIDEO_META.upName || 'BUTTER RADAR') + ' · EDITORIAL REVIEW';
+            document.getElementById('reportSeries').textContent = VIDEO_META.title || 'Butter Radar';
+            document.getElementById('reportPosition').textContent = '#' + game.overallSampleRank + '/' + games.length;
 
+            summaryCards.replaceChildren(
+                createSummaryCard('Overall Grade', '综合评级', game.overallGrade || '—', '本期 #' + game.overallSampleRank + '/' + games.length, game.normalizedTotal),
+                createSummaryCard('A-level Dimensions', 'A及以上维度', game.highGradeCount + '/6', '均值 ' + (sampleMeanScores.reduce(function(sum, value) { return sum + value; }, 0) / CONFIG.VERTEX_COUNT).toFixed(2), game.highGradeCount / CONFIG.VERTEX_COUNT)
+            );
+            summaryCards.style.opacity = '1';
+
+            infoCardsGrid.replaceChildren();
             var cardDefs = [
                 { label: '是否使用大规模AI', value: game.usesLargeAI },
                 { label: '开发商', value: game.developer },
-                { label: '发行年份', value: game.releaseYear },
+                { label: '发售时间', value: game.releaseYear },
                 { label: '平台', value: game.platform },
                 { label: '游戏类型', value: game.genre },
                 { label: '语言支持', value: game.language }
             ];
-
             cardDefs.forEach(function(def) {
-                var card = document.createElement('div');
+                var card = document.createElement('article');
                 card.className = 'info-card';
-                card.innerHTML = '<div class="info-card-label">' + def.label + '</div>' +
-                                 '<div class="info-card-value">' + def.value + '</div>';
+                var label = document.createElement('div');
+                label.className = 'info-card-label';
+                label.textContent = def.label;
+                var value = document.createElement('div');
+                value.className = 'info-card-value';
+                value.textContent = def.value == null || def.value === '' ? '—' : String(def.value);
+                value.title = value.textContent;
+                card.appendChild(label);
+                card.appendChild(value);
                 infoCardsGrid.appendChild(card);
             });
             infoCardsGrid.style.opacity = '1';
 
-                var isFeatured = featuredList.includes(game.name);
-                var oldFeaturedImg = featuredContainer.querySelector('.featured-bg-image.active');
+            renderRadarLabels(game);
+            radarLabelLayer.style.opacity = '1';
+
+            var isFeatured = featuredList.includes(game.name);
+            var oldFeaturedImg = featuredContainer.querySelector('.featured-bg-image.active');
 
             if (oldFeaturedImg) {
                 oldFeaturedImg.classList.remove('active');
@@ -1521,203 +1919,141 @@
                 var img = document.createElement('img');
                 img.className = 'featured-bg-image';
                 img.src = '';
-                var tryLoadFeatured = function(idx) {
+                var tryLoadFeatured = function() {
                     var asset = getInlineAsset('./pic/' + game.name + '1');
                     if (!asset) return;
                     img.src = asset;
-                    requestAnimationFrame(function() {
-                        img.classList.add('active');
-                    });
+                    requestAnimationFrame(function() { img.classList.add('active'); });
                 };
-                tryLoadFeatured(0);
+                tryLoadFeatured();
                 featuredContainer.appendChild(img);
             }
 
-            if (!isFirst) {
-                void nameEl.offsetWidth;
-            }
-
-            if (isFirst || isFeatured) {
-                startScores = [].concat(CONFIG.MIN_SCORES);
-            } else {
-                startScores = [].concat(currentScores);
-            }
+            if (!isFirst) void nameEl.offsetWidth;
 
             targetScores = game.grades.map(function(g) { return gradeToPosition(g); });
-            animProgress = 0;
-            animStartTime = performance.now();
-
-            nameEl.textContent = game.name;
+            animProgress = 1;
+            radarAnimationGameIndex = -1;
+            currentSegmentHasCover = false;
+            currentSegmentCoverResolved = false;
+            currentRadarPhase = '';
             nameEl.style.animation = 'none';
+
+            var loadToken = ++photoLoadToken;
+            photoEl.alt = game.name + ' 主视觉';
+            photoEl.removeAttribute('src');
+            photoEl.style.opacity = '0';
+            photoEl.style.transform = 'scale(1.015)';
+            photoContainer.classList.add('is-hidden');
+            radarCanvas.style.opacity = '0';
+            radarLabelLayer.style.opacity = '0';
 
             var imageBasePath = game.imageBasePath || ('./pic/' + game.name);
             tryLoadImageWithFallback(imageBasePath, function(imgPath) {
+                if (loadToken !== photoLoadToken || transitionToken !== uiTransitionToken ||
+                    activeScene !== SCENES.RADAR || currentIndex !== gameIndex) return;
                 photoEl.src = imgPath;
-                photoEl.style.opacity = '1';
-                photoEl.style.transform = 'translateY(0)';
+                currentSegmentHasCover = true;
+                currentSegmentCoverResolved = true;
+                photoContainer.classList.remove('is-hidden');
+                applyRadarStagePhase();
             }, function() {
-                photoEl.style.opacity = '0';
+                if (loadToken !== photoLoadToken || transitionToken !== uiTransitionToken ||
+                    activeScene !== SCENES.RADAR || currentIndex !== gameIndex) return;
+                photoEl.removeAttribute('src');
+                currentSegmentHasCover = false;
+                currentSegmentCoverResolved = true;
+                photoContainer.classList.add('is-hidden');
+                applyRadarStagePhase();
             });
         }
 
         /**
-         * 负责在 Canvas 上绘制六维雷达图、背景网格、连接线及其光晕特效
+         * 绘制六维网格、本期样本均值与当前作品数据面。
+         * 维度文本由独立 DOM 标签层承载。
          */
+        function drawRadarPolygon(values, centerX, centerY, maxR, fillStyle, strokeStyle, lineWidth) {
+            ctx.beginPath();
+            values.forEach(function(value, index) {
+                const dimMaxScore = CONFIG.BASE_MAX_SCORES[index];
+                const dimMinScore = CONFIG.MIN_SCORES[index];
+                const range = Math.max(0.0001, dimMaxScore - dimMinScore);
+                const radius = Math.max(0, Math.min(1, (value - dimMinScore) / range)) * maxR;
+                const angle = (index * (360 / CONFIG.VERTEX_COUNT) - 90) * Math.PI / 180;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                if (index === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+            ctx.fillStyle = fillStyle;
+            ctx.fill();
+            ctx.save();
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+            ctx.restore();
+        }
+
         function drawRadar() {
             const w = radarCanvas.width;
             const h = radarCanvas.height;
             const centerX = w / 2;
-            const centerY = h / 2;
-
-            const maxR = 1000 * 0.36 * CONFIG.RADAR_SCALE; // 雷达主体半径：配合 RADAR_SCALE 一起控制雷达大小
-            const outerPlateR = maxR + CONFIG.LABEL_MARGIN + 92; // 雷达浅色底板外圈大小
+            const centerY = h * 0.51;
+            const maxR = Math.min(w, h) * 0.285 * CONFIG.RADAR_SCALE;
 
             ctx.clearRect(0, 0, w, h);
             ctx.save();
-
-            // 雷达信息卡底板
-            const plateGradient = ctx.createRadialGradient(centerX, centerY, maxR * 0.15, centerX, centerY, outerPlateR);
-            plateGradient.addColorStop(0, 'rgba(255,255,255,0.96)');
-            plateGradient.addColorStop(1, 'rgba(242,246,250,0.98)');
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, outerPlateR, 0, Math.PI * 2);
-            ctx.fillStyle = plateGradient;
-            ctx.shadowBlur = 0;
-            ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = 'rgba(151, 170, 198, 0.24)';
-            ctx.stroke();
-
             ctx.lineWidth = CONFIG.RADAR_GRID_LINE_WIDTH;
 
-            // 背景网格
             for (let layer = CONFIG.RADAR_GRID_LEVELS; layer >= 1; layer--) {
                 ctx.beginPath();
                 for (let i = 0; i < CONFIG.VERTEX_COUNT; i++) {
-                    const r = (layer / CONFIG.RADAR_GRID_LEVELS) * maxR;
+                    const radius = (layer / CONFIG.RADAR_GRID_LEVELS) * maxR;
                     const angle = (i * (360 / CONFIG.VERTEX_COUNT) - 90) * Math.PI / 180;
-                    const x = centerX + r * Math.cos(angle);
-                    const y = centerY + r * Math.sin(angle);
-                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    const x = centerX + radius * Math.cos(angle);
+                    const y = centerY + radius * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
                 }
                 ctx.closePath();
-                ctx.fillStyle = layer % 2 === 0 ? 'rgba(129, 154, 191, 0.045)' : 'rgba(255, 255, 255, 0.35)';
+                ctx.fillStyle = layer % 2 === 0 ? 'rgba(232, 240, 247, 0.23)' : 'rgba(255, 254, 252, 0)';
                 ctx.fill();
-                ctx.strokeStyle = layer === CONFIG.RADAR_GRID_LEVELS ? 'rgba(109, 136, 176, 0.62)' : 'rgba(109, 136, 176, 0.38)';
+                ctx.strokeStyle = layer === CONFIG.RADAR_GRID_LEVELS ? '#aec0ca' : '#c9d7df';
                 ctx.stroke();
             }
 
-            // 轴向量
             for (let i = 0; i < CONFIG.VERTEX_COUNT; i++) {
                 const angle = (i * (360 / CONFIG.VERTEX_COUNT) - 90) * Math.PI / 180;
                 ctx.beginPath();
                 ctx.moveTo(centerX, centerY);
                 ctx.lineTo(centerX + maxR * Math.cos(angle), centerY + maxR * Math.sin(angle));
-                ctx.strokeStyle = 'rgba(121, 145, 180, 0.32)';
-                ctx.lineWidth = 1.6;
+                ctx.strokeStyle = '#c9d7df';
+                ctx.lineWidth = 2;
                 ctx.stroke();
             }
 
-            // 轴向刻度
-            for (let layer = 1; layer <= CONFIG.RADAR_GRID_LEVELS; layer++) {
-                const r = (layer / CONFIG.RADAR_GRID_LEVELS) * maxR;
-                for (let i = 0; i < CONFIG.VERTEX_COUNT; i++) {
-                    const angle = (i * (360 / CONFIG.VERTEX_COUNT) - 90) * Math.PI / 180;
-                    const x = centerX + r * Math.cos(angle);
-                    const y = centerY + r * Math.sin(angle);
-                    const perpAngle = angle + Math.PI / 2;
-                    const tickSize = layer === CONFIG.RADAR_GRID_LEVELS ? 7 : 5;
-                    ctx.beginPath();
-                    ctx.moveTo(x - tickSize * Math.cos(perpAngle), y - tickSize * Math.sin(perpAngle));
-                    ctx.lineTo(x + tickSize * Math.cos(perpAngle), y + tickSize * Math.sin(perpAngle));
-                    ctx.strokeStyle = 'rgba(121, 145, 180, 0.26)';
-                    ctx.lineWidth = 1.2;
-                    ctx.stroke();
-                }
-            }
+            drawRadarPolygon(
+                sampleMeanScores,
+                centerX,
+                centerY,
+                maxR,
+                'rgba(217, 106, 53, 0.16)',
+                '#d96a35',
+                3
+            );
+            drawRadarPolygon(
+                currentScores,
+                centerX,
+                centerY,
+                maxR,
+                'rgba(53, 110, 173, 0.50)',
+                '#356ead',
+                7
+            );
 
-            // 雷达多边形
-            ctx.beginPath();
-            let polyPoints = [];
-            for (let i = 0; i < CONFIG.VERTEX_COUNT; i++) {
-                const dimMaxScore = CONFIG.BASE_MAX_SCORES[i];
-                const dimMinScore = CONFIG.MIN_SCORES[i];
-                const range = Math.max(0.0001, dimMaxScore - dimMinScore);
-                const r = ((currentScores[i] - dimMinScore) / range) * maxR;
-                const angle = (i * (360 / CONFIG.VERTEX_COUNT) - 90) * Math.PI / 180;
-                const x = centerX + r * Math.cos(angle);
-                const y = centerY + r * Math.sin(angle);
-                polyPoints.push({x, y});
-                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            }
-            ctx.closePath();
-
-            const polygonGradient = ctx.createLinearGradient(centerX, centerY - maxR, centerX, centerY + maxR);
-            polygonGradient.addColorStop(0, hexToRgbA(currentThemeColor, 0.34));
-            polygonGradient.addColorStop(1, hexToRgbA(currentThemeColor, 0.18));
-            ctx.fillStyle = polygonGradient;
-            ctx.fill();
-
-            // 顶点强调内部发光（浅色风格弱化）
-            ctx.save();
-            ctx.clip();
-            for (let i = 0; i < CONFIG.VERTEX_COUNT; i++) {
-                let hl = dimHighlightLevels[i];
-                if (hl > 0.01) {
-                    const pt = polyPoints[i];
-                    const glowRadius = maxR * 0.38 * hl;
-                    const grad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, glowRadius);
-                    grad.addColorStop(0, hexToRgbA(currentThemeColor, 0.22 * hl));
-                    grad.addColorStop(1, hexToRgbA(currentThemeColor, 0));
-                    ctx.fillStyle = grad;
-                    ctx.fill();
-                }
-            }
-            ctx.restore();
-
-            // 雷达边缘描边
-            ctx.save();
-            ctx.lineJoin = 'round';
-            ctx.lineCap = 'round';
-            ctx.shadowBlur = 0;
-            ctx.strokeStyle = currentThemeColor;
-            ctx.lineWidth = 5;
-            ctx.stroke();
-            ctx.strokeStyle = 'rgba(255,255,255,0.72)';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            ctx.restore();
-
-            // 顶点 marker
-            polyPoints.forEach((pt) => {
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
-                ctx.fill();
-                ctx.lineWidth = 4;
-                ctx.strokeStyle = currentThemeColor;
-                ctx.stroke();
-            });
-
-            // 维度标签
-            ctx.fillStyle = '#1f2d3d';
-            for (let i = 0; i < CONFIG.VERTEX_COUNT; i++) {
-                const angle = (i * (360 / CONFIG.VERTEX_COUNT) - 90) * Math.PI / 180;
-                let hl = dimHighlightLevels[i];
-                let marginOffset = hl * 10;
-                let x = centerX + (maxR + CONFIG.LABEL_MARGIN + marginOffset) * Math.cos(angle);
-                let y = centerY + (maxR + CONFIG.LABEL_MARGIN + marginOffset) * Math.sin(angle);
-                ctx.textAlign = Math.abs(Math.cos(angle)) < 0.1 ? 'center' : (Math.cos(angle) > 0 ? 'left' : 'right');
-                ctx.textBaseline = 'middle';
-
-                ctx.save();
-                const fontSize = CONFIG.LABEL_FONT_SIZE + hl * 4;
-                ctx.font = `500 ${fontSize}px "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif`; // 雷达外围维度文字实时字号（使用更稳定可加载的中文字体方案）
-                ctx.fillStyle = '#31445c';
-                ctx.letterSpacing = '1px';
-                ctx.fillText(CONFIG.DIM_NAMES[i], x, y);
-                ctx.restore();
-            }
             ctx.restore();
         }
 
@@ -1786,6 +2122,8 @@
                 }
             }
 
+            applyRadarStagePhase();
+
             // 2. 颜色平滑过渡
             if (currentThemeColor !== targetThemeColor) {
                 currentThemeColor = lerpColor(currentThemeColor, targetThemeColor, 0.02);
@@ -1793,7 +2131,7 @@
 
             // 3. 雷达数值动画
             if (animProgress < 1) {
-                const elapsed = performance.now() - animStartTime;
+                const elapsed = Math.max(0, globalCurrentTime - animStartTimelineTime);
                 let t = Math.min(elapsed / ANIM_DURATION, 1);
                 t = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
                 for (let i = 0; i < CONFIG.VERTEX_COUNT; i++) currentScores[i] = (1 - t) * startScores[i] + t * targetScores[i];
@@ -1935,7 +2273,7 @@
             setIntroOverlayVisible(true);
 
             if (audio) {
-                const bgMusicAsset = (window.ROCK_RADAR_ASSETS || {})['music.mp3'];
+                const bgMusicAsset = (window.BUTTER_RADAR_ASSETS || {})['music.mp3'];
                 if (bgMusicAsset) {
                     audio.src = bgMusicAsset;
                 }
