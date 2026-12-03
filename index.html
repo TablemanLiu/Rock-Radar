@@ -406,7 +406,7 @@
             INTRO_WAIT_TIME: 1000, // 开头准备页等待时间 (ms)
 
             // 雷达图各个维度的名称
-            DIM_NAMES: ["创新性", "旋律", "歌词", "影响力", "主唱", "乐器"],
+            DIM_NAMES: ["心性", "毅力", "战力", "天赋", "智谋", "知识"],
             // 六个维度的满分基准线，每个维度可单独控制
             BASE_MAX_SCORES: [10, 10, 10, 10, 10, 10], 
             // 六个维度的允许最低分数，每个维度可单独控制
@@ -444,10 +444,10 @@
         // duration: 该条目持续显示时间 (ms)，默认由 CONFIG.DEFAULT_DURATION 决定
         const namelist = [
 
-{ name: "The Beatles", points: [15, 15, 10, 20, 10, 10], desc: "无需多言", colorIndex: 12 ,duration: 6000 },
-{ name: "Nirvana", points: [9, 8, 9, 12, 9, 7], desc: "xqcl" },
-{ name: "Radiohead", points: [13, 8, 9, 10, 8, 12], desc: "rym亲爹。我一直是idm粉丝啊" },
-{ name: "Bob Dylan", points: [14, 4, 15, 14, 1, 2], desc: "诺贝尔文学奖得主的含金量，要歌词有歌词，唱功有歌词" },
+{ name: "齐孟左", points: [4, 7, 6, 6, 3, 10], desc: "我了个弟", colorIndex: 12 ,duration: 6000 },
+{ name: "齐孟右", points: [5, 7, 6, 5, 4, 7], desc: "我了个哥" },
+{ name: "武博书", points: [6, 4, 3, 6, 10, 10], desc: "弱武而博书 },
+{ name: "陈艳艳", points: [9, 17, 10, 5, 8, 9], desc: "震惊羊城第一拳" },
         ];
 
         const bands = namelist.map(b => {
